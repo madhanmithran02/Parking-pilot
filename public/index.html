@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>🏍️ RideZone — Bike & Car Parking Hub</title>
+    <link rel="stylesheet" href="styles.css" />
+    <!-- QRCode.js CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  </head>
+  <body>
+    <header>
+      <h1>🏍️ RideZone <span class="tagline">Bike & Car Hub</span></h1>
+    </header>
+
+    <main id="app">
+      <section id="dashboard" class="view">
+        <h2>🅿️ Available Parking Zones</h2>
+        <div id="areas"></div>
+
+        <h3>📍 Selected Zone: <span id="selected-area-name">—</span></h3>
+        <div id="slot-grid"></div>
+
+        <div id="reserve-panel" class="panel hidden">
+          <h3>🎫 Reserve Parking Spot <span id="reserve-slot-number"></span></h3>
+          <form id="reserve-form">
+            <label>🚗 Vehicle Registration<input name="vehicleReg" required /></label>
+            <label>🚙 Vehicle Type
+              <select name="vehicleType">
+                <option value="car">🚗 Car</option>
+                <option value="bike">🏍️ Bike</option>
+                <option value="suv">🚙 SUV</option>
+                <option value="scooter">🛵 Scooter</option>
+              </select>
+            </label>
+            <label>Start Time<input name="startAt" type="datetime-local" required /></label>
+            <label>End Time<input name="endAt" type="datetime-local" required /></label>
+            <div class="row">
+              <button type="submit">Confirm Reservation</button>
+              <button type="button" id="cancel-reserve">Cancel</button>
+            </div>
+          </form>
+        </div>
+
+        <div id="my-reservations" class="panel">
+          <h3>🎫 My Reservations</h3>
+          <div id="reservations-list"></div>
+        </div>
+
+        <div id="qr-panel" class="panel hidden">
+          <h3>📱 Your QR Entry Pass</h3>
+          <div id="qrcode"></div>
+          <p class="qr-instruction">📸 Scan this QR code at the entry gate and exit gate. This is your unique parking pass.</p>
+          <button id="btn-simulate-entry">🚦 Simulate Entry</button>
+          <button id="btn-simulate-exit">🚧 Simulate Exit</button>
+        </div>
+
+        <div id="feedback-panel" class="panel">
+          <h3>💬 Share Your Experience</h3>
+          <form id="feedback-form">
+            <label>Rating
+              <select name="rating">
+                <option>5</option>
+                <option>4</option>
+                <option>3</option>
+                <option>2</option>
+                <option>1</option>
+              </select>
+            </label>
+            <textarea name="comment" placeholder="Comments"></textarea>
+            <button type="submit">Send Feedback</button>
+          </form>
+        </div>
+      </section>
+
+      <section id="admin" class="view hidden">
+        <h2>📊 Admin Dashboard / Audit Log</h2>
+        <div id="audit-log"></div>
+      </section>
+    </main>
+
+    <footer>
+      <small>🏍️ RideZone — Bike & Car Parking Hub | Demo version with local storage</small>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
